@@ -1,0 +1,29 @@
+<main class="taxonomy-page">
+  <section class="taxonomy-header">
+    <p class="eyebrow">Shop by detail</p>
+    <h1>Subcategories</h1>
+    <p>Pick a focused product group and jump into matching products.</p>
+  </section>
+
+  @if (isLoading()) {
+    <p class="state">Loading subcategories...</p>
+  } @else if (errorMessage()) {
+    <p class="state error">{{ errorMessage() }}</p>
+  } @else {
+    <section class="taxonomy-grid">
+      @for (subCategory of subCategories(); track subCategory._id) {
+        <a
+          class="taxonomy-card"
+          [routerLink]="['/products']"
+          [queryParams]="{ subCategoryId: subCategory._id }"
+        >
+          <span>{{ subCategory.isActive ? 'Active' : 'Hidden' }}</span>
+          <h2>{{ subCategory.name }}</h2>
+          <p>{{ categoryName(subCategory) }}</p>
+        </a>
+      } @empty {
+        <p class="state">No subcategories yet.</p>
+      }
+    </section>
+  }
+</main>

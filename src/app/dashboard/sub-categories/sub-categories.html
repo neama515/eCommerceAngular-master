@@ -1,0 +1,69 @@
+<main class="admin-page">
+  <section class="admin-header">
+    <p class="eyebrow">Admin</p>
+    <h1>Subcategories</h1>
+  </section>
+
+  <section class="admin-grid">
+    <form
+      class="admin-form"
+      [formGroup]="subCategoryForm"
+      (ngSubmit)="addSubCategory()"
+    >
+      <h2>Add subcategory</h2>
+      <input type="text" placeholder="Subcategory name" formControlName="name" />
+      <select formControlName="categoryId">
+        <option value="">Choose category</option>
+        @for (category of categories(); track category._id) {
+          <option [value]="category._id">{{ category.name }}</option>
+        }
+        <option value="new">-- New Category --</option>
+      </select>
+
+      @if (isNewCategorySelected()) {
+        <input
+          type="text"
+          placeholder="New category name"
+          formControlName="newCategoryName"
+        />
+      }
+      <button type="submit">Create subcategory</button>
+      @if (message()) {
+        <p class="message">{{ message() }}</p>
+      }
+    </form>
+
+    <section class="admin-list">
+      <h2>Current subcategories</h2>
+      @if (isLoading()) {
+        <p>Loading...</p>
+      } @else {
+        @for (subCategory of subCategories(); track subCategory._id) {
+          <article>
+            <div>
+              <strong>{{ subCategory.name }}</strong>
+              <p>
+                {{ categoryName(subCategory) }} ·
+                {{ subCategory.isActive ? 'Active' : 'Hidden' }}
+              </p>
+            </div>
+            <div class="actions">
+              <button type="button" (click)="toggleSubCategory(subCategory)">
+                {{ subCategory.isActive ? 'Deactivate' : 'Activate' }}
+              </button>
+              <button
+                type="button"
+                class="danger"
+                (click)="deleteSubCategory(subCategory._id)"
+              >
+                Delete
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <p>No subcategories yet.</p>
+        }
+      }
+    </section>
+  </section>
+</main>

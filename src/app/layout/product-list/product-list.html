@@ -1,0 +1,82 @@
+<main class="shop-page">
+  <section class="shop-header">
+    <div>
+      <p class="eyebrow">Casual drops</p>
+      <h1>Shop youth streetwear</h1>
+      <p>Filter by name, audience keywords, category id, subcategory id, and price.</p>
+    </div>
+    <a routerLink="/cart">Cart</a>
+  </section>
+
+  <section class="filters" aria-label="Product filters">
+    <input
+      type="search"
+      placeholder="Search by product name"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="setSearchTerm($event)"
+    />
+    <select [ngModel]="audience()" (ngModelChange)="setAudience($event)">
+      <option value="">All</option>
+      <option value="boy">Boys</option>
+      <option value="girl">Girls</option>
+    </select>
+    <select [ngModel]="categoryId()" (ngModelChange)="setCategoryId($event)">
+      <option value="">All categories</option>
+      @for (category of categories(); track category._id) {
+        <option [value]="category._id">{{ category.name }}</option>
+      }
+    </select>
+    <select [ngModel]="subCategoryId()" (ngModelChange)="setSubCategoryId($event)">
+      <option value="">All subcategories</option>
+      @for (subCategory of subCategories(); track subCategory._id) {
+        <option [value]="subCategory._id">{{ subCategory.name }}</option>
+      }
+    </select>
+    <input
+      type="number"
+      min="0"
+      placeholder="Max price"
+      [ngModel]="maxPrice()"
+      (ngModelChange)="setMaxPrice($event)"
+    />
+  </section>
+
+  @if (isLoading()) {
+    <p class="state">Loading products...</p>
+  } @else if (errorMessage()) {
+    <p class="state error">{{ errorMessage() }}</p>
+  } @else {
+    <section class="product-grid">
+      @for (product of filteredProducts(); track product._id) {
+        <article class="product-card">
+          <a [routerLink]="['/products', product.slug]" class="image-wrap">
+            @if (imageUrl(product)) {
+              <img [src]="staticURL + product.imgUrl" [alt]="product.name" />
+            } @else {
+              <div class="image-fallback">{{ product.name }}</div>
+            }
+            <span [class.low-stock]="product.stock <= 3" [class.empty]="product.stock <= 0">
+              {{ stockLabel(product) }}
+            </span>
+          </a>
+          <div class="product-info">
+            <a [routerLink]="['/products', product.slug]">
+              <h2>{{ product.name }}</h2>
+            </a>
+            <p>{{ product.desc || 'Casual everyday piece.' }}</p>
+            <strong>{{ product.price | currency: 'EGP ' }}</strong>
+            <button
+              type="button"
+              [disabled]="product.stock <= 0"
+              (click)="addToCart(product)"
+            >
+              Add to cart
+            </button>
+          </div>
+        </article>
+      } @empty {
+        <p class="state">No products match these filters.</p>
+      }
+    </section>
+  }
+</main>

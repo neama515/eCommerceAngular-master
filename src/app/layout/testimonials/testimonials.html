@@ -1,0 +1,51 @@
+<main class="testimonials-page">
+  <section class="page-header">
+    <p class="eyebrow">Community trust</p>
+    <h1>Testimonials</h1>
+    <p>Approved customer feedback appears here after admin review.</p>
+  </section>
+
+  <section class="testimonials-grid">
+    <form
+      class="review-form"
+      [formGroup]="testimonialForm"
+      (ngSubmit)="submit()"
+    >
+      <h2>Leave feedback</h2>
+      <textarea
+        placeholder="Tell people what you think about the store"
+        formControlName="content"
+      ></textarea>
+      <select formControlName="stars">
+        <option [value]="5">5 stars</option>
+        <option [value]="4">4 stars</option>
+        <option [value]="3">3 stars</option>
+        <option [value]="2">2 stars</option>
+        <option [value]="1">1 star</option>
+      </select>
+      <button type="submit">Submit review</button>
+      @if (message()) {
+        <p class="message">{{ message() }}</p>
+      }
+    </form>
+
+    <section class="review-list">
+      @if (isLoading()) {
+        <p>Loading reviews...</p>
+      } @else {
+        @for (testimonial of approvedTestimonials(); track testimonial._id) {
+          <article>
+            <div class="stars">{{ '★'.repeat(testimonial.stars) }}</div>
+            <p>{{ testimonial.content }}</p>
+            <footer>
+              <strong>{{ displayName(testimonial) }}</strong>
+              <span>{{ testimonial.createdAt | date: 'mediumDate' }}</span>
+            </footer>
+          </article>
+        } @empty {
+          <p>No approved testimonials yet.</p>
+        }
+      }
+    </section>
+  </section>
+</main>

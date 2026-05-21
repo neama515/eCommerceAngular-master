@@ -1,0 +1,35 @@
+<main class="details-page">
+  @if (isLoading()) {
+    <p class="state">Loading product...</p>
+  } @else if (errorMessage()) {
+    <section class="state error">
+      <p>{{ errorMessage() }}</p>
+      <a routerLink="/products">Back to products</a>
+    </section>
+  } @else if (product(); as currentProduct) {
+    <section class="details-layout">
+      <div class="media">
+        @if (imageUrl(currentProduct)) {
+          <img [src]="imageUrl(currentProduct)" [alt]="currentProduct.name" />
+        } @else {
+          <div class="image-fallback">{{ currentProduct.name }}</div>
+        }
+      </div>
+
+      <div class="summary">
+        <a routerLink="/products" class="back-link">Back to products</a>
+        <p class="eyebrow">{{ stockLabel(currentProduct) }}</p>
+        <h1>{{ currentProduct.name }}</h1>
+        <strong>{{ currentProduct.price | currency: 'EGP ' }}</strong>
+        <p>{{ currentProduct.desc || 'Casual clothes for daily youth outfits.' }}</p>
+        <button
+          type="button"
+          [disabled]="currentProduct.stock <= 0"
+          (click)="addToCart(currentProduct)"
+        >
+          Add to cart
+        </button>
+      </div>
+    </section>
+  }
+</main>

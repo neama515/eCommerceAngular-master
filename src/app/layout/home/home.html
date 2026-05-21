@@ -1,0 +1,84 @@
+<main class="home-page">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">17-25 casual clothes</p>
+      <h1>Fresh fits for campus, weekends, and everyday moves</h1>
+      <p>Shop youth casual pieces with simple checkout and cash on delivery.</p>
+      <a routerLink="/products">Shop products</a>
+    </div>
+  </section>
+
+  <section class="section-head">
+    <div>
+      <p class="eyebrow">New arrivals</p>
+      <h2>Latest products</h2>
+    </div>
+    <a routerLink="/products">View all</a>
+  </section>
+
+  <section class="product-strip">
+    @if (isLoading()) {
+    <p>Loading products...</p>
+    } @else {
+    @for (product of newArrivals(); track product._id) {
+    <a class="product-tile" [routerLink]="['/products', product.slug]">
+      @if (imageUrl(product)) {
+      <img [src]="staticURL + product.imgUrl" [alt]="product.name" />
+      } @else {
+      <div class="image-fallback">{{ product.name }}</div>
+      }
+      <span>{{ product.name }}</span>
+      <strong>{{ product.price | currency: 'EGP ' }}</strong>
+    </a>
+    } @empty {
+    <p>No products yet.</p>
+    }
+    }
+  </section>
+
+  <section class="trust-band">
+    <article>
+      <strong>Cash on delivery</strong>
+      <p>Pay when your order arrives.</p>
+    </article>
+    <article>
+      <strong>Low stock alerts</strong>
+      <p>See when only a few pieces remain.</p>
+    </article>
+    <article>
+      <strong>Trusted feedback</strong>
+      <p>Approved customer reviews appear right here on the home page.</p>
+    </article>
+  </section>
+
+  <section class="section-head testimonials-head">
+    <div>
+      <p class="eyebrow">What customers say</p>
+      <h2>Real feedback</h2>
+    </div>
+  </section>
+
+  <section class="testimonial-strip">
+    @for (testimonial of approvedTestimonials(); track testimonial._id) {
+    <article>
+      <div class="stars">
+        {{ '★'.repeat(testimonial.stars || 0) }}
+      </div>
+      <p>{{ testimonial.content }}</p>
+      <footer>
+        <strong>{{ displayName(testimonial) }}</strong>
+      </footer>
+    </article>
+    } @empty {
+    <article>
+      <div class="stars">★★★★★</div>
+      <p>Approved testimonials will show here after admin review.</p>
+      <footer>
+        <strong>NTI Streetwear</strong>
+      </footer>
+    </article>
+    }
+        <app-testimonial-form></app-testimonial-form>
+
+  </section>
+</main>

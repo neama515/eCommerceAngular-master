@@ -1,0 +1,67 @@
+<main class="admin-page">
+  <section class="admin-header">
+    <p class="eyebrow">Admin</p>
+    <h1>Testimonials</h1>
+    @if (message()) {
+      <p class="message">{{ message() }}</p>
+    }
+  </section>
+
+  <section class="admin-list">
+    @if (isLoading()) {
+      <p>Loading...</p>
+    } @else {
+      @for (testimonial of testimonials(); track testimonial._id) {
+        <article>
+          <div>
+            <strong>{{ displayName(testimonial) }}</strong>
+            <p>{{ testimonial.content }}</p>
+            <small>
+              {{ testimonial.stars }} stars ·
+              {{ testimonial.createdAt | date: 'mediumDate' }} ·
+              {{ testimonial.status === 'approved' ? 'Approved' : 'Pending' }} ·
+              {{ testimonial.isViewed ? 'Viewed' : 'New' }}
+            </small>
+          </div>
+      <div class="actions">
+
+        @if (testimonial.status === 'pending') {
+
+        <button type="button" class="approve-btn" (click)="approve(testimonial._id)">
+          Approve
+        </button>
+
+        <button type="button" class="refuse-btn" (click)="refuse(testimonial._id)">
+          Refuse
+        </button>
+
+        }
+
+        @if (testimonial.status === 'approved') {
+        <span class="approved-badge">
+          Approved
+        </span>
+        }
+
+        @if (testimonial.status === 'refused') {
+        <span class="refused-badge">
+          Refused
+        </span>
+        }
+
+        @if (!testimonial.isViewed) {
+
+        <button type="button" class="view-btn" (click)="markViewed(testimonial._id)">
+          Mark viewed
+        </button>
+
+        }
+
+      </div>
+        </article>
+      } @empty {
+        <p>No testimonials yet.</p>
+      }
+    }
+  </section>
+</main>

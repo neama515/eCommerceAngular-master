@@ -1,0 +1,48 @@
+<main class="checkout-page">
+  <section class="checkout-header">
+    <p class="eyebrow">Cash on delivery</p>
+    <h1>Checkout</h1>
+    <p>Add your delivery address to place the order.</p>
+  </section>
+
+  <section class="checkout-grid">
+    <form class="checkout-form" [formGroup]="addressForm" (ngSubmit)="submit()">
+      <h2>Delivery address</h2>
+      <select formControlName="label">
+        <option value="home">Home</option>
+        <option value="work">Work</option>
+        <option value="other">Other</option>
+      </select>
+      <input type="text" placeholder="City" formControlName="city" />
+      <input type="text" placeholder="Street" formControlName="street" />
+      <div class="form-row">
+        <input type="text" placeholder="Building" formControlName="building" />
+        <input type="text" placeholder="Floor" formControlName="floor" />
+      </div>
+      <input type="text" placeholder="Apartment" formControlName="apartment" />
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Placing order...' : 'Place order' }}
+      </button>
+      @if (message()) {
+        <p class="message">{{ message() }}</p>
+      }
+    </form>
+
+    <aside class="summary">
+      <h2>Order summary</h2>
+      @for (item of items(); track item.prodId) {
+        <article>
+          <span>{{ item.name }} x{{ item.quantity }}</span>
+          <strong>{{ item.price * item.quantity | currency: 'EGP ' }}</strong>
+        </article>
+      } @empty {
+        <p>Your cart is empty.</p>
+      }
+      <div class="total">
+        <span>Total</span>
+        <strong>{{ total() | currency: 'EGP ' }}</strong>
+      </div>
+      <a routerLink="/cart">Back to cart</a>
+    </aside>
+  </section>
+</main>

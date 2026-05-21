@@ -1,0 +1,53 @@
+<main class="auth-page">
+  <section class="auth-panel">
+    <div class="auth-copy">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in to your account</h1>
+      <p>Use the phone number and password from your eCommerce backend.</p>
+    </div>
+
+    <form class="auth-card" [formGroup]="loginForm" (ngSubmit)="submit()">
+      <label>
+        <span>Phone</span>
+        <input
+          type="tel"
+          formControlName="phone"
+          placeholder="01012345678"
+          autocomplete="tel"
+        />
+      </label>
+      @if (loginForm.controls.phone.touched && loginForm.controls.phone.invalid) {
+        <small>Enter a valid Egyptian mobile number.</small>
+      }
+
+      <label>
+        <span>Password</span>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Your password"
+          autocomplete="current-password"
+        />
+      </label>
+      @if (
+        loginForm.controls.password.touched &&
+        loginForm.controls.password.invalid
+      ) {
+        <small>Password is required.</small>
+      }
+
+      @if (errorMessage) {
+        <p class="form-error">{{ errorMessage }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Signing in...' : 'Sign in' }}
+      </button>
+
+      <p class="switch-auth">
+        New customer?
+        <a routerLink="/register">Create account</a>
+      </p>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,44 @@
+<main class="admin-page">
+  <section class="admin-header">
+    <p class="eyebrow">Admin</p>
+    <h1>Categories</h1>
+  </section>
+
+  <section class="admin-grid">
+    <form class="admin-form" [formGroup]="categoryForm" (ngSubmit)="addCategory()">
+      <h2>Add category</h2>
+      <input type="text" placeholder="Category name" formControlName="name" />
+      <button type="submit">Create category</button>
+      @if (message()) {
+      <p class="message">{{ message() }}</p>
+      }
+    </form>
+
+    <section class="admin-list">
+      <h2>Current categories</h2>
+      @if (isLoading()) {
+      <p>Loading...</p>
+      } @else {
+      @for (category of categories(); track category._id) {
+      <article>
+        <div>
+          <strong>{{ category.name }}</strong>
+          <p>{{ category.slug }} · {{ category.isActive ? 'Active' : 'Hidden' }}</p>
+        </div>
+        <div class="actions">
+          <button type="button" (click)="toggleCategory(category)">
+            {{ category.isActive ? 'Deactivate' : 'Activate' }}
+          </button>
+          <button type="button" class="danger" (click)="deleteCategory(category._id)">
+            Delete
+          </button>
+        </div>
+      </article>
+      } @empty {
+      <p>No categories yet.</p>
+      }
+      }
+    </section>
+  </section>
+</main>
+

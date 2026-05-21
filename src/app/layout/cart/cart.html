@@ -1,0 +1,48 @@
+<main class="cart-page">
+  <section class="cart-header">
+    <div>
+      <p class="eyebrow">Shopping cart</p>
+      <h1>Your selected items</h1>
+    </div>
+    <a routerLink="/products">Keep shopping</a>
+  </section>
+
+  @if (items().length) {
+    <section class="cart-layout">
+      <div class="cart-items">
+        @for (item of items(); track item.prodId) {
+          <article class="cart-item">
+            <div>
+              <h2>{{ item.name }}</h2>
+              <p>{{ item.price | currency: 'EGP ' }}</p>
+              @if (item.isPriceChanged) {
+                <small>Price changed since this item was added.</small>
+              }
+            </div>
+            <input
+              type="number"
+              min="1"
+              [max]="item.stock"
+              [value]="item.quantity"
+              (change)="updateCount(item.prodId, $any($event.target).value)"
+            />
+            <strong>{{ item.price * item.quantity | currency: 'EGP ' }}</strong>
+            <button type="button" (click)="remove(item.prodId)">Remove</button>
+          </article>
+        }
+      </div>
+
+      <aside class="summary">
+        <p>Total</p>
+        <strong>{{ total() | currency: 'EGP ' }}</strong>
+        @if (isLoggedIn()) {
+          <a routerLink="/order">Checkout</a>
+        } @else {
+          <a routerLink="/login">Login to checkout</a>
+        }
+      </aside>
+    </section>
+  } @else {
+    <p class="empty">Your cart is empty.</p>
+  }
+</main>

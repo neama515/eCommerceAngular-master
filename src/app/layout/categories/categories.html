@@ -1,0 +1,29 @@
+<main class="taxonomy-page">
+  <section class="taxonomy-header">
+    <p class="eyebrow">Shop by mood</p>
+    <h1>Categories</h1>
+    <p>Browse the active product groups from your backend.</p>
+  </section>
+
+  @if (isLoading()) {
+    <p class="state">Loading categories...</p>
+  } @else if (errorMessage()) {
+    <p class="state error">{{ errorMessage() }}</p>
+  } @else {
+    <section class="taxonomy-grid">
+      @for (category of categories(); track category._id) {
+        <a
+          class="taxonomy-card"
+          [routerLink]="['/products']"
+          [queryParams]="{ categoryId: category._id }"
+        >
+          <span>{{ category.isActive ? 'Active' : 'Hidden' }}</span>
+          <h2>{{ category.name }}</h2>
+          <p>{{ category.slug }}</p>
+        </a>
+      } @empty {
+        <p class="state">No categories yet.</p>
+      }
+    </section>
+  }
+</main>

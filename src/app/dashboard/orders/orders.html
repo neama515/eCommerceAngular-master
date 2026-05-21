@@ -1,0 +1,48 @@
+<main class="admin-page">
+  <section class="admin-header">
+    <p class="eyebrow">Admin</p>
+    <h1>Orders</h1>
+    @if (message()) {
+      <p class="message">{{ message() }}</p>
+    }
+  </section>
+
+  <section class="orders-list">
+    @if (isLoading()) {
+      <p>Loading orders...</p>
+    } @else {
+      @for (order of orders(); track order._id) {
+        <article>
+          <div>
+            <strong>{{ userName(order) }}</strong>
+            <p>
+              {{ order.totalPrice | currency: 'EGP ' }} ·
+              {{ order.createdAt || order.orderedAt | date: 'mediumDate' }}
+            </p>
+            <small>{{ order.address }}</small>
+          </div>
+          <div class="actions">
+            <select
+              [ngModel]="order.status"
+              (ngModelChange)="updateStatus(order._id, $event)"
+            >
+              @for (status of statuses; track status) {
+                <option [value]="status">{{ status }}</option>
+              }
+            </select>
+            <button type="button" class="danger" (click)="cancelByAdmin(order._id)">
+              Cancel
+            </button>
+            @if (order.refundStatus === 'requested') {
+              <button type="button" (click)="approveRefund(order._id)">
+                Approve refund
+              </button>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p>No orders yet.</p>
+      }
+    }
+  </section>
+</main>

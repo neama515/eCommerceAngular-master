@@ -1,0 +1,52 @@
+<header class="site-header">
+  <a routerLink="/" class="brand" aria-label="Go to home">
+    <span>NTI</span>
+    <strong>Streetwear</strong>
+  </a>
+
+  <nav aria-label="Main navigation">
+    @if (!isAdmin()) {
+<a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+  Home
+</a>
+<a routerLink="/products" routerLinkActive="active">Shop</a>    }
+
+    @if (isAdmin()) {
+      <a routerLink="/dashboard/products" routerLinkActive="active">Products</a>
+      <a routerLink="/dashboard/testimonials" routerLinkActive="active">Testimonials</a>
+      <a routerLink="/dashboard/categories" routerLinkActive="active">Categories</a>
+      <a routerLink="/dashboard/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/dashboard/sub-categories" routerLinkActive="active">Subcategories</a>
+      <a routerLink="/dashboard/reports" routerLinkActive="active">Reports</a>
+    }
+  </nav>
+
+  <div class="header-actions">
+    @if (!isAdmin()) {
+    <a routerLink="/cart" class="cart-link" aria-label="Open cart">
+      Cart
+      <span>{{ cartCount() }}</span>
+    </a> }
+
+
+    @if (isLoggedIn()) {
+      <a routerLink="/account" class="account-link">Account</a>
+    } @else {
+      <a routerLink="/login" class="account-link">Login</a>
+    }
+  </div>
+</header>
+
+<router-outlet />
+
+<footer class="site-footer">
+  <div>
+    <strong>NTI Streetwear</strong>
+    <p>Casual clothes for girls and boys, made for everyday youth style.</p>
+  </div>
+  <nav aria-label="Footer navigation">
+    <a routerLink="/products">Products</a>
+    <a routerLink="/cart">Cart</a>
+    <a routerLink="/login">Login</a>
+  </nav>
+</footer>

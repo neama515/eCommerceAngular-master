@@ -1,0 +1,93 @@
+<main class="admin-page">
+  <section class="admin-header">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1>Products</h1>
+    </div>
+  </section>
+
+  <section class="admin-grid">
+    <form class="product-form" [formGroup]="productForm" (ngSubmit)="addProduct()">
+      <h2>Add product</h2>
+      <input type="text" placeholder="Name" formControlName="name" />
+      <input type="text" placeholder="Slug" formControlName="slug" />
+      <textarea placeholder="Description" formControlName="desc"></textarea>
+      <div class="form-row">
+        <input type="number" placeholder="Price" formControlName="price" />
+        <input type="number" placeholder="Stock" formControlName="stock" />
+      </div>
+      <select formControlName="categoryId">
+        <option value="" disabled selected>Select category</option>
+        @for (category of categories(); track category._id) {
+          <option [value]="category._id">{{ category.name }}</option>
+        }
+        <option value="new">-- New Category --</option>
+      </select>
+
+      @if (isNewCategorySelected()) {
+        <input
+          type="text"
+          placeholder="New category name"
+          formControlName="newCategoryName"
+        />
+      }
+
+      <select formControlName="subCategoryId">
+        <option value="">Select subcategory (optional)</option>
+        @for (subCategory of filteredSubCategories(); track subCategory._id) {
+          <option [value]="subCategory._id">{{ subCategory.name }}</option>
+        }
+        @if (selectedCategoryId()) {
+          <option value="new">-- New Subcategory --</option>
+        }
+      </select>
+
+      @if (isNewSubCategorySelected()) {
+        <input
+          type="text"
+          placeholder="New subcategory name"
+          formControlName="newSubCategoryName"
+        />
+      }
+      <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+<button type="submit" [disabled]="productForm.invalid || (!selectedImage && !editingProductId())">
+  {{ editingProductId() ? 'Update Product' : 'Create Product' }}
+</button>
+   @if (message()) {
+        <p class="message">{{ message() }}</p>
+      }
+    </form>
+
+    <section class="product-table">
+      <h2>Current products</h2>
+      @if (isLoading()) {
+        <p>Loading...</p>
+      } @else {
+        @for (product of products(); track product._id) {
+        <article>
+          <div>
+            <strong>{{ product.name }}</strong>
+
+            <p>
+              {{ product.price | currency: 'EGP ' }}
+              · Stock {{ product.stock }}
+            </p>
+          </div>
+
+          <div class="actions">
+            <button type="button" (click)="editProduct(product)">
+              Edit
+            </button>
+
+            <button type="button" (click)="deleteProduct(product._id)">
+              Delete
+            </button>
+          </div>
+        </article>
+        } @empty {
+          <p>No products yet.</p>
+        }
+      }
+    </section>
+  </section>
+</main>

@@ -1,0 +1,59 @@
+<section class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <p class="eyebrow">Admin dashboard</p>
+
+      <h1>Testimonials management</h1>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+  <p class="loading">Loading testimonials...</p>
+  } @else {
+
+  <div class="testimonial-grid">
+
+    @for (testimonial of testimonials(); track testimonial._id) {
+
+    <article class="testimonial-card">
+
+      <div class="card-top">
+
+        <div>
+          <h3>{{ displayName(testimonial) }}</h3>
+
+          <span class="status" [class]="testimonial.status">
+            {{ testimonial.status }}
+          </span>
+        </div>
+
+        <div class="stars">
+          {{ '★'.repeat(testimonial.stars || 0) }}
+        </div>
+
+      </div>
+
+      <p class="content">
+        {{ testimonial.content }}
+      </p>
+
+      <div class="actions">
+
+        <button class="approve-btn" (click)="approve(testimonial._id)" [disabled]="testimonial.status === 'approved'">
+          Approve
+        </button>
+
+        <button class="refuse-btn" (click)="refuse(testimonial._id)" [disabled]="testimonial.status === 'refused'">
+          Refuse
+        </button>
+
+      </div>
+
+    </article>
+
+    }
+
+  </div>
+
+  }
+</section>

@@ -1,0 +1,50 @@
+<main class="reports-page">
+  <section class="reports-header">
+    <p class="eyebrow">Admin</p>
+    <h1>Sales reports</h1>
+    <form [formGroup]="filterForm" (ngSubmit)="loadReport()">
+      <input type="date" formControlName="startDate" />
+      <input type="date" formControlName="endDate" />
+      <button type="submit">Apply</button>
+    </form>
+    @if (message()) {
+      <p class="message">{{ message() }}</p>
+    }
+  </section>
+
+  @if (report(); as currentReport) {
+    <section class="stats-grid">
+      <article>
+        <span>Revenue</span>
+        <strong>{{ overall()?.totalSalesAmout || 0 | currency: 'EGP ' }}</strong>
+      </article>
+      <article>
+        <span>Items sold</span>
+        <strong>{{ overall()?.totalQuantitySold || 0 }}</strong>
+      </article>
+      <article>
+        <span>Purchases</span>
+        <strong>{{ overall()?.totalOfPurchases || 0 }}</strong>
+      </article>
+    </section>
+
+    <section class="report-grid">
+      <article class="panel">
+        <h2>Top products</h2>
+        @for (product of currentReport.topProducts; track product._id) {
+          <p>{{ product.name }} · {{ product.revenue | currency: 'EGP ' }}</p>
+        } @empty {
+          <p>No product data.</p>
+        }
+      </article>
+      <article class="panel">
+        <h2>Top clients</h2>
+        @for (client of currentReport.topClients; track client._id) {
+          <p>{{ client.name }} · {{ client.totalSpent | currency: 'EGP ' }}</p>
+        } @empty {
+          <p>No client data.</p>
+        }
+      </article>
+    </section>
+  }
+</main>

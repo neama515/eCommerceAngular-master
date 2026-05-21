@@ -1,0 +1,46 @@
+<section class="testimonial-box">
+  <div class="testimonial-header">
+    <p class="eyebrow">Share your feedback</p>
+
+    <h2>Tell us about your experience</h2>
+
+    <p class="sub-text">
+      Your testimonial will appear after admin approval.
+    </p>
+  </div>
+
+  <textarea rows="5" placeholder="Write your feedback..." [ngModel]="content()"
+    (ngModelChange)="content.set($event)"></textarea>
+
+  <div class="rating-row">
+    <label>Your rating</label>
+
+    <select [ngModel]="stars()" (ngModelChange)="stars.set($event)">
+      <option [value]="5">★★★★★</option>
+      <option [value]="4">★★★★</option>
+      <option [value]="3">★★★</option>
+      <option [value]="2">★★</option>
+      <option [value]="1">★</option>
+    </select>
+  </div>
+
+  <button (click)="submit()" [disabled]="isLoading()">
+    @if (isLoading()) {
+    Sending...
+    } @else {
+    Submit testimonial
+    }
+  </button>
+
+  @if (successMessage()) {
+  <p class="success-message">
+    {{ successMessage() }}
+  </p>
+  }
+
+  @if (errorMessage()) {
+  <p class="error-message">
+    {{ errorMessage() }}
+  </p>
+  }
+</section>

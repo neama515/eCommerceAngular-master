@@ -1,0 +1,87 @@
+<main class="auth-page">
+  <section class="auth-panel">
+    <div class="auth-copy">
+      <p class="eyebrow">Create profile</p>
+      <h1>Start shopping with your new account</h1>
+      <p>Your backend validates phone numbers, hashes passwords, and returns a JWT.</p>
+    </div>
+
+    <form class="auth-card" [formGroup]="registerForm" (ngSubmit)="submit()">
+      <label>
+        <span>Name</span>
+        <input type="text" formControlName="name" placeholder="Your name" />
+      </label>
+      @if (registerForm.controls.name.touched && registerForm.controls.name.invalid) {
+        <small>Name is required.</small>
+      }
+
+      <label>
+        <span>Phone</span>
+        <input
+          type="tel"
+          formControlName="phone"
+          placeholder="01012345678"
+          autocomplete="tel"
+        />
+      </label>
+      @if (registerForm.controls.phone.touched && registerForm.controls.phone.invalid) {
+        <small>Enter a valid Egyptian mobile number.</small>
+      }
+
+      <label>
+        <span>Email</span>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+      </label>
+      @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+        <small>Enter a valid email or leave it empty.</small>
+      }
+
+      <label>
+        <span>Password</span>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="At least 6 characters"
+          autocomplete="new-password"
+        />
+      </label>
+      @if (
+        registerForm.controls.password.touched &&
+        registerForm.controls.password.invalid
+      ) {
+        <small>Password must be at least 6 characters.</small>
+      }
+
+      <div class="form-row">
+        <label>
+          <span>Gender</span>
+          <select formControlName="gender">
+            <option value="">Prefer not to say</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+
+      </div>
+
+      @if (errorMessage) {
+        <p class="form-error">{{ errorMessage }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+      </button>
+
+      <p class="switch-auth">
+        Already registered?
+        <a routerLink="/login">Sign in</a>
+      </p>
+    </form>
+  </section>
+</main>

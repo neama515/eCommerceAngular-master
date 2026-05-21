@@ -1,0 +1,97 @@
+<main class="account-page">
+  <section class="account-header">
+    <div>
+      <p class="eyebrow">My account</p>
+      <h1>{{ user()?.name || 'Signed in' }}</h1>
+      <p>Your JWT is saved locally and sent as a Bearer token on API requests.</p>
+    </div>
+    <button type="button" (click)="logout()">Logout</button>
+  </section>
+
+  <section class="account-grid">
+    <article class="account-card">
+      <h2>Profile</h2>
+      @if (user(); as currentUser) {
+      <dl>
+        <div>
+          <dt>Name</dt>
+          <dd>{{ currentUser.name }}</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>{{ currentUser.phone }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{{ currentUser.email || 'Not added' }}</dd>
+        </div>
+
+      </dl>
+      } @else {
+      <p class="muted">
+        You are logged in, but the login response only returned a token. Register
+        responses include profile data, or you can connect this page to a
+        backend profile endpoint later.
+      </p>
+      }
+    </article>
+@if (!isAdmin()) {
+    <article class="account-card">
+      <h2>Session</h2>
+      <p class="muted">Token status</p>
+      <strong>{{ token() ? 'Active' : 'Missing' }}</strong>
+      <a routerLink="/products">Continue shopping</a>
+    </article>}
+  </section>
+  @if (!isAdmin()) {
+  <section class="orders-panel">
+
+
+      <div class="orders-head">
+        <div>
+          <p class="eyebrow">Order history</p>
+          <h2>My orders</h2>
+        </div>
+        @if (ordersMessage()) {
+        <p class="muted">{{ ordersMessage() }}</p>
+        }
+      </div>
+    <div class="orders-list">
+      @for (order of orders(); track order._id) {
+      <article class="order-card">
+        <div>
+          <strong>{{ order.totalPrice | currency: 'EGP ' }}</strong>
+          <p class="muted">
+            {{ order.status }} ·
+            {{ orderDate(order) | date: 'mediumDate' }}
+          </p>
+          <p>{{ order.address }}</p>
+          <small>Refund: {{ order.refundStatus }}</small>
+        </div>
+
+        <div class="order-actions">
+          @if (canCancel(order)) {
+          <button type="button" (click)="cancelOrder(order._id)">
+            Cancel order
+          </button>
+          }
+
+          @if (canRequestRefund(order)) {
+          <input type="text" placeholder="Refund reason" [ngModel]="refundReasons()[order._id] || ''"
+            (ngModelChange)="setRefundReason(order._id, $event)" />
+          <button type="button" (click)="requestRefund(order._id)">
+            Request refund
+          </button>
+          }
+        </div>
+      </article>
+      } @empty {
+      <p class="muted">No orders yet.</p>
+      }
+    </div>
+
+
+
+  </section>
+    }
+</main>

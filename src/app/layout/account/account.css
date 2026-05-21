@@ -1,0 +1,187 @@
+.account-page {
+  min-height: 100vh;
+  padding: 40px clamp(16px, 4vw, 42px) 54px;
+  background: #f7f8f4;
+}
+
+.account-header,
+.account-grid,
+.orders-panel {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+}
+
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #165b4d;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #161616;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+}
+
+.account-header p,
+.muted {
+  color: #4b5563;
+}
+
+button,
+a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  background: #161616;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+a {
+  margin-top: 18px;
+  background: #165b4d;
+  color: #ffffff;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.account-card,
+.orders-panel,
+.order-card {
+  border: 1px solid rgba(22, 22, 22, 0.08);
+  border-radius: 8px;
+  padding: 24px;
+  background: #ffffff;
+  box-shadow: 0 18px 42px rgba(22, 22, 22, 0.07);
+}
+
+.orders-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.orders-head,
+.order-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.orders-head h2 {
+  margin-bottom: 0;
+}
+
+.orders-list {
+  display: grid;
+  gap: 12px;
+}
+
+.order-card {
+  padding: 18px;
+  box-shadow: none;
+}
+
+.order-card p {
+  margin-bottom: 6px;
+}
+
+.order-card small {
+  color: #4b5563;
+}
+
+.order-actions {
+  display: grid;
+  gap: 8px;
+  min-width: 220px;
+}
+
+input {
+  min-width: 0;
+  border: 1px solid #deded4;
+  border-radius: 6px;
+  padding: 11px 12px;
+  font: inherit;
+}
+
+dl {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+dt {
+  color: #6b7280;
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+  color: #161616;
+  font-weight: 800;
+  text-align: right;
+}
+
+strong {
+  display: block;
+  color: #165b4d;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .account-header,
+  .account-grid,
+  .orders-head,
+  .order-card,
+  dl div {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .order-actions {
+    min-width: 0;
+  }
+
+  dd {
+    text-align: left;
+  }
+}
